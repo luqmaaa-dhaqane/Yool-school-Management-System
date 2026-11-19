@@ -2,7 +2,7 @@
 {% load static %}
 {% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ brand_short_name }}{% endblock %}
 {% block dark-mode-vars %}{% endblock %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'core/theme.css' %}">{% endblock %}
+{% block blockbots %}{{ block.super }}<link rel="stylesheet" href="{% static 'core/theme.css' %}">{% endblock %}
 {% block extrahead %}{{ block.super }}
 <script>try{if(localStorage.getItem('yool.side')==='1')document.documentElement.classList.add('side-collapsed')}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">

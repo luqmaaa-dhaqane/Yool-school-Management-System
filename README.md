@@ -112,6 +112,9 @@ python manage.py finish_update    # refreshes permissions and adds any missing s
 - **Gradebook:** "Add assessment" and "Edit" open a dialog on the page (no separate window). An assessment with scores
   cannot be deleted. Positions are called **ranks**.
 - **Help:** short role-aware guides at `/admin/help/`.
+- **Screen sizes:** works from phones to wide desktops. Tablets fold the menu to icons automatically; on phones the menu becomes
+  a strip across the top and tables scroll sideways. The header (with the student search), the menu and table headings
+  stay pinned while a long list scrolls. Our stylesheet loads last so it always wins over Django's own.
 - **Safety nets:** a second click on Save is ignored; leaving attendance, grades or comments with unsaved changes asks first.
 - **Locked accounts** see a branded "too many sign-in attempts" page.
 

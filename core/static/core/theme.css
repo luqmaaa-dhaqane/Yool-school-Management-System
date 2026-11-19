@@ -56,6 +56,7 @@ div.breadcrumbs a { color: #7c442c; }
 .note { font-size: 12px; color: #6b5a4e; }
 #changelist .results { overflow-x: auto; }
 .module { border-radius: 12px; overflow: hidden; }
+#changelist.module { overflow: visible; }
 .module h2, .module caption, .inline-group h2 { background: #7c442c; font-weight: 600; }
 .button, input[type=submit], input[type=button], .submit-row input, a.button { border-radius: 8px; min-height: 40px; }
 .submit-row { border-radius: 12px; }
@@ -235,7 +236,7 @@ dialog.modal::backdrop { background: rgba(62, 36, 21, .5); }
 .help-steps { margin: 6px 0 0; padding-left: 20px; line-height: 1.7; }
 
 @media (max-width: 900px) {
-  .yool-side { position: static; top: auto; height: auto; overflow-y: visible; flex-basis: auto; }
+  .yool-side { position: sticky; top: 0; z-index: 35; height: auto; overflow-y: visible; overflow-x: auto; flex-basis: auto; }
   .side-toggle, .yool-side .sep { display: none; }
   html.side-collapsed .yool-side .lbl { display: inline; }
   html.side-collapsed .yool-side a { justify-content: flex-start; padding: 0 12px; }
@@ -244,3 +245,51 @@ dialog.modal::backdrop { background: rgba(62, 36, 21, .5); }
   .sgrid { grid-template-columns: 1fr; }
 }
 @media print { .stabs, .spills, .hsearch, .side-toggle { display: none !important; } }
+
+/* ---------- layout fixes: full-height container, pinned header, list pages ---------- */
+html, body { height: auto; min-height: 100%; }
+#container { min-width: 0; height: auto; min-height: 100vh; }
+.object-tools { float: none !important; position: static; margin: 0 0 14px !important; }
+#changelist { gap: 24px; }
+#changelist-filter { margin: 0; flex: 0 0 240px; }
+#changelist .changelist-form-container { min-width: 0; }
+#changelist .actions { box-sizing: border-box; width: 100%; max-width: 100%; }
+#changelist-form .results { overflow-x: visible; }
+#result_list thead th { position: sticky; top: 72px; z-index: 5; }
+#content-main { float: none; width: auto; }
+
+/* tablets: the menu folds to icons by itself */
+@media (max-width: 1180px) and (min-width: 901px) {
+  .yool-side { flex-basis: 72px; padding-left: 10px; padding-right: 10px; }
+  .yool-side .lbl { display: none; }
+  .yool-side a { justify-content: center; padding: 0; }
+  .side-toggle { display: none; }
+  #content { padding: 24px 24px 40px; }
+}
+@media (max-width: 1100px) {
+  #changelist { flex-direction: column; }
+  #changelist .changelist-form-container, #changelist-filter { width: 100%; flex-basis: auto; }
+  #changelist-filter { margin-top: 16px; order: 2; }
+}
+@media (max-width: 900px) {
+  #changelist-form .results { overflow-x: auto; }
+  #result_list thead th { position: static; }
+  .login-shell { display: block; height: auto; min-height: 100vh; }
+  .login .hero { min-height: 220px; padding: 28px; gap: 20px; }
+  .login .hero .tile { width: 140px; height: 110px; padding: 8px; }
+  .login .hero h1 { font-size: 26px; }
+  .formwrap { padding: 28px 20px; }
+  #header .bt small { display: none; }
+  #user-tools { font-size: 12px; }
+  .object-tools { justify-content: flex-start; }
+  .pagehead { align-items: stretch; }
+  .filters, .filters form { width: 100%; }
+}
+@media (max-width: 520px) {
+  .kpis { grid-template-columns: 1fr; }
+  .seg label { min-width: 70px; padding: 0 6px; }
+  .btn { padding: 0 14px; }
+  #content { padding: 16px 12px 28px; }
+  .bar { position: static; }
+  .card { padding: 14px; }
+}

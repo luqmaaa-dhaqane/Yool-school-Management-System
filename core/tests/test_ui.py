@@ -335,3 +335,79 @@ class RankWordingTests(Base):
         self.assertIn(b"Class rank", data)
         self.assertIn(b"Rank", data)
         self.assertNotIn(b"Position", data)
+
+
+class LayoutRegressionTests(Base):
+    """The problems seen on a real screen: overlapping buttons, a header that scrolled away, no responsiveness."""
+
+    def css(self):
+        from django.contrib.staticfiles import finders
+
+        return open(finders.find("core/theme.css"), encoding="utf-8").read()
+
+    def rule(self, selector):
+        """The last top-level (not inside a media query) rule for a selector; later rules win."""
+        import re
+
+        css = self.css()
+        matches = list(re.finditer(r"^" + re.escape(selector) + r" \{", css, re.M))
+        self.assertTrue(matches, f"no top-level rule for {selector}")
+        start = matches[-1].start()
+        return css[start:css.index("}", start)]
+
+    def test_our_theme_loads_after_every_django_stylesheet(self):
+        self.client.force_login(self.principal)
+        html = self.client.get("/admin/people/student/").content.decode()
+        ours = html.index("core/theme.css")
+        for django_css in ("admin/css/base.css", "admin/css/changelists.css", "admin/css/responsive.css"):
+            self.assertIn(django_css, html)
+            self.assertGreater(ours, html.index(django_css), f"theme must come after {django_css}")
+
+    def test_the_page_container_grows_with_the_page_so_the_header_stays_pinned(self):
+        container = self.rule("#container")
+        self.assertIn("min-width: 0", container)         # Django forces 980px, which breaks small screens
+        self.assertIn("height: auto", container)         # Django makes it one screen tall
+        header = self.rule("#header")
+        self.assertIn("position: sticky", header)
+        self.assertIn("top: 0", header)
+
+    def test_header_stays_visible_on_wide_screens_and_the_menu_strip_on_phones(self):
+        css = self.css()
+        self.assertIn("position: sticky; top: 0; z-index: 35", css)                        # phones: the menu strip stays pinned
+        self.assertIn("#header { flex-wrap: wrap; position: static; }", css)                # phones: the tall header scrolls away
+
+    def test_page_buttons_cannot_float_over_the_filter_panel(self):
+        tools = self.rule(".object-tools")
+        self.assertIn("float: none !important", tools)
+        self.assertIn("position: static", tools)
+        self.assertIn("margin: 0 0 14px !important", tools)   # not Django's -48px
+
+    def test_table_headings_stay_pinned_while_scrolling_long_lists(self):
+        self.assertIn("position: sticky", self.rule("#result_list thead th"))
+        self.assertIn("top: 72px", self.rule("#result_list thead th"))
+        self.assertIn("overflow: visible", self.rule("#changelist.module"))      # an overflow:hidden ancestor would break sticky
+        self.assertIn("overflow-x: visible", self.rule("#changelist-form .results"))
+
+    def test_responsive_breakpoints_exist_for_tablet_and_phone(self):
+        css = self.css()
+        for query in ("(max-width: 1180px) and (min-width: 901px)", "(max-width: 1100px)", "(max-width: 900px)", "(max-width: 520px)"):
+            self.assertIn("@media " + query, css)
+        self.assertIn("flex-direction: column", css[css.index("@media (max-width: 1100px)"):])       # filter panel drops below the table
+        self.assertIn("overflow-x: auto", css[css.index("@media (max-width: 900px) {\n  #changelist-form"):])  # tables scroll sideways on phones
+
+    def test_the_viewport_tag_is_present_for_phones(self):
+        self.client.force_login(self.principal)
+        self.assertIn('name="viewport"', self.client.get("/admin/").content.decode())
+
+    def test_list_pages_have_friendly_titles(self):
+        self.client.force_login(self.principal)
+        html = self.client.get("/admin/people/student/").content.decode()
+        self.assertIn("<h1>Students</h1>", html)
+        self.assertNotIn("Select student to change", html)
+        self.assertIn("Students | Yool SMS", html)
+        self.assertIn("<h1>Subjects</h1>", self.client.get("/admin/academics/subject/").content.decode())
+
+    def test_the_sidebar_is_still_pinned_below_the_header(self):
+        side = self.rule(".yool-side")
+        self.assertIn("position: sticky", side)
+        self.assertIn("top: 72px", side)

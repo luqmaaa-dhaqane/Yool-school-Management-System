@@ -37,6 +37,11 @@ class SchoolScopedAdminMixin(NoRelatedShortcuts):
         """Override to limit what a teacher sees (default: no extra limit)."""
         return qs
 
+    def changelist_view(self, request, extra_context=None):
+        extra = {"title": str(self.opts.verbose_name_plural).capitalize()}
+        extra.update(extra_context or {})
+        return super().changelist_view(request, extra)
+
     def get_changeform_initial_data(self, request):
         initial = super().get_changeform_initial_data(request)
         if getattr(request.user, "school_id", None) and self.school_lookup == "school":
