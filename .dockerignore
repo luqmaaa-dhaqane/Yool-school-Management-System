@@ -6,3 +6,10 @@ db.sqlite3
 .env
 media
 staticfiles
+.git
+.github
+Dockerfile
+docker-compose*.yml
+*.md
+db-backup*
+data

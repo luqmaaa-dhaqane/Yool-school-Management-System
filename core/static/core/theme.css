@@ -293,3 +293,29 @@ html, body { height: auto; min-height: 100%; }
   .bar { position: static; }
   .card { padding: 14px; }
 }
+
+/* ---------- responsive shell fix ----------
+   Django's own `#container > .main { display: flex }` has ID-level specificity, so the earlier
+   `.main { display: block }` rule never applied and the menu strip squeezed the page to a sliver on
+   phones and tablets. These rules use the same selector weight so they win. */
+@media (max-width: 900px) {
+  #container { min-width: 0; width: 100%; max-width: 100%; }
+  #container > .main { display: block; flex: 1 0 auto; min-width: 0; }
+  #container > .main > .content, .main > .content { width: 100%; max-width: 100%; box-sizing: border-box; }
+  #container > .main > .yool-side {
+    width: 100%; max-width: 100%; box-sizing: border-box; flex: none; min-width: 0;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+  }
+  .yool-side::-webkit-scrollbar { display: none; }
+  .yool-side a { flex: none; }
+  #content { overflow-wrap: anywhere; }
+  #content .xscroll, #content .grid-wrap, #content .results { max-width: 100%; }
+}
+
+/* phones: attendance buttons share the row evenly; summary cards stay two across until very narrow */
+@media (max-width: 520px) {
+  .seg { display: flex; width: 100%; max-width: 100%; }
+  .seg label { flex: 1 1 0; min-width: 0; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+@media (max-width: 340px) { .kpis { grid-template-columns: 1fr; } }

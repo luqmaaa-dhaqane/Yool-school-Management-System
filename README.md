@@ -23,6 +23,30 @@ docker compose up -d db
 python manage.py migrate && python manage.py seed --school "My School"
 ```
 
+## Docker
+
+Runs the whole system in one container. The database (SQLite) lives in a Docker volume, so it survives rebuilds.
+
+```powershell
+copy .env.example .env            # Mac/Linux: cp .env.example .env
+docker compose up -d --build
+```
+Open http://localhost:8000/admin/. Migrations and `finish_update` run automatically every time the container starts.
+
+- **New, empty system:** `docker compose exec web python manage.py seed --school "My School"` (prints the admin password once).
+- **Bring your existing database** (PowerShell, from the folder holding your `db.sqlite3`):
+  ```powershell
+  docker compose stop web
+  docker compose run --rm -v "${PWD}:/src" web cp /src/db.sqlite3 /data/db.sqlite3
+  docker compose start web
+  ```
+- **Back up the database:** `docker compose cp web:/data/db.sqlite3 ./db-backup.sqlite3`
+- **Update to a new version:** copy the new files over the project (keep `.env` and `db.sqlite3`), then `docker compose up -d --build`.
+- **Logs / stop:** `docker compose logs -f web` / `docker compose down` (the volumes, and your data, stay).
+- **PostgreSQL instead:** `docker compose -f docker-compose.postgres.yml up -d --build` (starts with an empty database).
+- **On a real server:** in `.env` set `DEBUG=False`, a long random `SECRET_KEY`, `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS`, and put HTTPS (Caddy) in front;
+  with `DEBUG=False` the cookies are HTTPS-only, so logging in over plain `http://localhost` will not work.
+
 ## Tests
 
 ```bash
@@ -112,8 +136,10 @@ python manage.py finish_update    # refreshes permissions and adds any missing s
 - **Gradebook:** "Add assessment" and "Edit" open a dialog on the page (no separate window). An assessment with scores
   cannot be deleted. Positions are called **ranks**.
 - **Help:** short role-aware guides at `/admin/help/`.
-- **Screen sizes:** works from phones to wide desktops. Tablets fold the menu to icons automatically; on phones the menu becomes
-  a strip across the top and tables scroll sideways. The header (with the student search), the menu and table headings
+- **Screen sizes:** works from phones to wide desktops. Tablets fold the menu to icons automatically; on phones (900px and
+  narrower) the menu becomes a scrolling strip across the top (it scrolls to the current section) and tables scroll sideways.
+  The responsive rules at the end of `theme.css` use `#container > .main` on purpose: Django's own stylesheet uses that
+  selector, so a plain `.main` rule would lose. The header (with the student search), the menu and table headings
   stay pinned while a long list scrolls. Our stylesheet loads last so it always wins over Django's own.
 - **Safety nets:** a second click on Save is ignored; leaving attendance, grades or comments with unsaved changes asks first.
 - **Locked accounts** see a branded "too many sign-in attempts" page.

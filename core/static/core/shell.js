@@ -15,6 +15,11 @@
       toggle.setAttribute("aria-label", on ? "Expand menu" : "Collapse menu");
       toggle.addEventListener("click", function () { setCollapsed(!root.classList.contains("side-collapsed")); });
     }
+    // On phones the menu is a scrolling strip: bring the current section into view.
+    var cur = document.querySelector(".yool-side a.on");
+    if (cur && cur.scrollIntoView && window.matchMedia("(max-width: 900px)").matches) {
+      var nav = cur.parentElement; nav.scrollLeft = Math.max(0, cur.offsetLeft - 16);
+    }
     // A second click on Save must not submit the form twice.
     document.querySelectorAll("form").forEach(function (f) {
       f.addEventListener("submit", function () {
