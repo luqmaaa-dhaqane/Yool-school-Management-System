@@ -384,3 +384,30 @@ body:not(.login) .btn, body:not(.login) .button, body:not(.login) input[type=sub
   #content .pagehead > div:last-child { display: flex; flex-wrap: wrap; gap: 8px; }
 }
 @media (max-width: 900px) { body:has(.yool-side) div.breadcrumbs { display: none; } }
+/* smooth feel */
+.btn, .button, input[type=submit], .cvcard, .reg, .kpi, .yool-side a, .menu-btn { transition: background-color .18s ease, border-color .18s ease, box-shadow .18s ease, transform .12s ease; }
+.btn:active, .button:active, a.cvcard:active, .menu-btn:active { transform: scale(.98); }
+@keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.yool-side.open > a, .yool-side.open .menu-user { animation: drop .2s ease both; }
+@media (prefers-reduced-motion: reduce) { *, *:before, *:after { animation: none !important; transition: none !important; } }
+/* phones: easy tapping and table rows as cards */
+@media (max-width: 640px) {
+  #content input:not([type=checkbox]):not([type=radio]), #content select, #content textarea, .hsearch input { font-size: 16px; max-width: 100%; }
+  #content .btn, #content .button, #content input[type=submit] { min-height: 44px; }
+  #content table.stack, #content table.stack tbody, #content table.stack tr, #content table.stack td, #content table.stack tbody th { display: block; width: auto; box-sizing: border-box; }
+  #content table.stack thead { display: none; }
+  #content table.stack tr { border: 1px solid #e7dfd2; border-radius: 12px; margin-bottom: 10px; padding: 6px 0; background: #fff; }
+  #content table.stack td, #content table.stack tbody th { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; border: 0; padding: 6px 12px; white-space: normal; text-align: right; }
+  #content table.stack [data-label]:before { content: attr(data-label); color: #6b5a4e; font-size: 12px; font-weight: 600; text-align: left; }
+  #content table.stack td:empty { display: none; }
+}
+/* phones and tablets: nothing may stick out past the screen */
+@media (max-width: 900px) {
+  #content input:not([type=checkbox]):not([type=radio]), #content select, #content textarea { box-sizing: border-box; max-width: 100% !important; min-width: 0; }
+  #content textarea, #content .vLargeTextField, #content .vTextField { width: 100% !important; }
+  #content form, #content fieldset, #content .module, #content .form-row, #content .form-row > div, #content .flex-container, #content .flex-container > *, #content .related-widget-wrapper, #content .fieldBox { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  #content .form-row .flex-container, #content .related-widget-wrapper { flex-wrap: wrap; }
+  #content .form-row select, #content .related-widget-wrapper > select { width: 100%; }
+  #content input[type=file] { width: 100%; }
+}
+@media (max-width: 380px) { #content .badge { white-space: normal; max-width: 100%; box-sizing: border-box; } }

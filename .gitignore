@@ -6,3 +6,7 @@ db.sqlite3
 media/
 staticfiles/
 .DS_Store
+
+*.sqlite3
+*.zip
+backups/

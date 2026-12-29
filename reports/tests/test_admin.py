@@ -102,7 +102,7 @@ class PdfDownloadTests(AdminBase):
         self.assertEqual(response["Content-Type"], "application/pdf")
         self.assertTrue(response.content.startswith(b"%PDF"))
         self.assertIn("report-cards-Grade-3-Term-1.pdf", response["Content-Disposition"])
-        self.assertTrue(AuditLog.objects.filter(action="report_cards_generated", user=self.homeroom).exists())
+        self.assertTrue(AuditLog.objects.filter(action="report_cards", user=self.homeroom).exists())
 
     def test_student_pdf(self):
         self.login(self.principal)

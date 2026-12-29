@@ -2,14 +2,14 @@
 {% load static %}
 {% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ brand_short_name }}{% endblock %}
 {% block dark-mode-vars %}{% endblock %}
-{% block blockbots %}{{ block.super }}<link rel="stylesheet" href="{% static 'core/theme.css' %}?v=4">{% endblock %}
+{% block blockbots %}{{ block.super }}<link rel="stylesheet" href="{% static 'core/theme.css' %}?v=6">{% endblock %}
 {% block extrahead %}{{ block.super }}
 <script>try{if(localStorage.getItem('yool.side')==='1')document.documentElement.classList.add('side-collapsed')}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 {% if brand_logo_url %}<link rel="icon" href="{{ brand_logo_url }}">{% endif %}
 <script defer src="{% static 'core/show_password.js' %}"></script>
 <script defer src="{% static 'core/shell.js' %}"></script>
-<script defer src="{% static 'core/menu.js' %}"></script>
+<script defer src="{% static 'core/menu.js' %}?v=6"></script>
 {% endblock %}
 {% block branding %}
 <a class="brand" href="{% url 'admin:index' %}">

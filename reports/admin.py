@@ -135,7 +135,7 @@ class ReportCardAdmin(SchoolScopedAdminMixin, admin.ModelAdmin):
         if enrollment_id and not cards:
             return HttpResponse(status=404)
         pdf = render_report_cards(cards)
-        AuditLog.record(request.user, "report_cards_generated", section,
+        AuditLog.record(request.user, "report_cards", section,
                         after={"term": term.name, "students": len(cards), "provisional": not term.is_locked})
         name = _filename("report-card", cards[0].student.full_name) if enrollment_id else _filename("report-cards", section.display_name, term.name)
         response = HttpResponse(pdf, content_type="application/pdf")
