@@ -2,13 +2,14 @@
 {% load static %}
 {% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ brand_short_name }}{% endblock %}
 {% block dark-mode-vars %}{% endblock %}
-{% block blockbots %}{{ block.super }}<link rel="stylesheet" href="{% static 'core/theme.css' %}">{% endblock %}
+{% block blockbots %}{{ block.super }}<link rel="stylesheet" href="{% static 'core/theme.css' %}?v=4">{% endblock %}
 {% block extrahead %}{{ block.super }}
 <script>try{if(localStorage.getItem('yool.side')==='1')document.documentElement.classList.add('side-collapsed')}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 {% if brand_logo_url %}<link rel="icon" href="{{ brand_logo_url }}">{% endif %}
 <script defer src="{% static 'core/show_password.js' %}"></script>
 <script defer src="{% static 'core/shell.js' %}"></script>
+<script defer src="{% static 'core/menu.js' %}"></script>
 {% endblock %}
 {% block branding %}
 <a class="brand" href="{% url 'admin:index' %}">
@@ -30,8 +31,14 @@
 {% endblock %}
 {% block nav-sidebar %}
 <nav class="yool-side" id="yool-side" aria-label="Main">
+  <button type="button" class="menu-btn" aria-controls="yool-side" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Menu</span><small>{% for item in nav_items %}{% if item.active %}{{ item.label }}{% endif %}{% endfor %}</small></button>
   <button type="button" class="side-toggle" aria-controls="yool-side" aria-expanded="true" aria-label="Collapse menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg><span class="lbl">Collapse menu</span></button>
   {% for item in nav_items %}<a href="{{ item.url }}" title="{{ item.label }}"{% if item.active %} class="on" aria-current="page"{% endif %}><svg class="i" viewBox="0 0 24 24" aria-hidden="true">{{ item.icon }}</svg><span class="lbl">{{ item.label }}</span></a>{% endfor %}
+  <div class="menu-user">
+    <span>Signed in as {{ user.get_short_name|default:user.get_username }}</span>
+    {% if user.has_usable_password %}<a href="{% url 'admin:password_change' %}">Change password</a>{% endif %}
+    <button type="submit" form="logout-form">Log out</button>
+  </div>
 </nav>
 {% endblock %}
 {% block pretitle %}

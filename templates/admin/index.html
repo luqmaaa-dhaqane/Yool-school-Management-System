@@ -3,6 +3,26 @@
 {% block nav-breadcrumbs %}{% endblock %}
 {% block content_title %}{% endblock %}
 {% block sidebar %}{% endblock %}
+{% block extrastyle %}{{ block.super }}<style>
+/* Django limits the dashboard to 600px wide; use the whole screen */
+.dashboard #content{width:auto;max-width:1400px;margin:0 auto;box-sizing:border-box}
+.dashboard .card{border-radius:16px;box-shadow:0 6px 20px rgba(62,36,21,.06)}
+.dashboard .pagehead{background:linear-gradient(135deg,#7c442c,#3e2415);border-radius:20px;padding:24px 28px;align-items:center}
+.dashboard #content .pagehead h1{color:#fff;font-size:32px}
+.dashboard .pagehead .sub{color:#f3e7d6}
+.dashboard .pagehead .btn{margin:0;background:#ecc474;border-color:#ecc474;color:#3e2415!important}
+.dashboard .kpi{border-top:0;border-left:5px solid #ecc474;padding:20px}
+.dashboard .kpi:nth-child(even){border-left-color:#3f7d20}
+.dashboard .kpi small,.dashboard .kpi span{display:block}
+.dashboard .kpi b{font-size:34px;margin:6px 0 2px}
+.dashboard .cols{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+.regs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.reg{border:1px solid #e7dfd2;border-radius:12px;padding:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#faf7f2}
+.reg b{font-size:16px;color:#3e2415}
+.reg small{font-size:12px;color:#6b5a4e}
+.reg .btn{width:100%;margin:auto 0 0;box-sizing:border-box}
+@media (max-width:1100px){.dashboard .cols{grid-template-columns:1fr}}
+</style>{% endblock %}
 {% block content %}
 {% with d=dashboard %}
 <div class="pagehead">
@@ -17,22 +37,17 @@
   {% if d.show_registers %}
   <section class="card">
     <h2>Today's registers</h2>
-    <div class="xscroll"><table class="tbl">
-      <thead><tr><th>Class</th><th>Class teacher</th><th>Register</th><th class="num">Present</th><th class="num">Absent</th><th class="num">Late</th><th></th></tr></thead>
-      <tbody>
+    <div class="regs">
       {% for r in d.registers %}
-        <tr>
-          <td><b>{{ r.section.display_name }}</b></td>
-          <td>{{ r.section.homeroom_teacher|default:"-" }}</td>
-          <td>{% if r.problem %}<span class="badge warn" title="{{ r.problem }}">No school</span>{% elif r.register %}<span class="badge ok">Taken</span>{% else %}<span class="badge no">Not taken</span>{% endif %}</td>
-          <td class="num">{% if r.summary %}{{ r.summary.present }}{% endif %}</td>
-          <td class="num">{% if r.summary %}{{ r.summary.absent }}{% endif %}</td>
-          <td class="num">{% if r.summary %}{{ r.summary.late }}{% endif %}</td>
-          <td>{% if r.take_url %}<a class="btn alt" href="{{ r.take_url }}">{% if r.register %}Edit{% else %}Take attendance{% endif %}</a>{% endif %}</td>
-        </tr>
+      <div class="reg">
+        <b>{{ r.section.display_name }}</b>
+        <small>{{ r.section.homeroom_teacher|default:"No class teacher" }}</small>
+        {% if r.problem %}<span class="badge warn" title="{{ r.problem }}">No school</span>{% elif r.register %}<span class="badge ok">Taken</span>{% else %}<span class="badge no">Not taken</span>{% endif %}
+        {% if r.summary %}<small>Present {{ r.summary.present }}, absent {{ r.summary.absent }}, late {{ r.summary.late }}</small>{% endif %}
+        {% if r.take_url %}<a class="btn alt" href="{{ r.take_url }}">{% if r.register %}Edit{% else %}Take attendance{% endif %}</a>{% endif %}
+      </div>
       {% endfor %}
-      </tbody>
-    </table></div>
+    </div>
   </section>
   {% endif %}
   {% if d.subjects %}

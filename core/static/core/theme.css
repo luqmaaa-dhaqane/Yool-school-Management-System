@@ -308,7 +308,7 @@ html, body { height: auto; min-height: 100%; }
   }
   .yool-side::-webkit-scrollbar { display: none; }
   .yool-side a { flex: none; }
-  #content { overflow-wrap: anywhere; }
+  #content { overflow-wrap: break-word; }
   #content .xscroll, #content .grid-wrap, #content .results { max-width: 100%; }
 }
 
@@ -319,3 +319,68 @@ html, body { height: auto; min-height: 100%; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
 @media (max-width: 340px) { .kpis { grid-template-columns: 1fr; } }
+
+/* ---------- modern layer: lists, forms, tables, help ---------- */
+body:not(.login) .card, #changelist .actions, #changelist-filter, .module:not(#changelist), .inline-group { border-radius: 16px; box-shadow: 0 6px 20px rgba(62,36,21,.06); }
+#content h1 { font-size: 30px; }
+#content h2 { font-size: 17px; }
+body:not(.login) .btn, body:not(.login) .button, body:not(.login) input[type=submit], body:not(.login) input[type=button], .object-tools a:link, .object-tools a:visited { border-radius: 10px; }
+.object-tools a:link, .object-tools a:visited { padding: 10px 18px; font-weight: 600; text-transform: none; letter-spacing: 0; }
+/* fields */
+#content input[type=text], #content input[type=password], #content input[type=email], #content input[type=number], #content input[type=date], #content input[type=search], #content select, #content textarea { border-radius: 10px; border-color: #d8cdbb; }
+#content input:not([type=checkbox]):not([type=radio]):focus, #content select:focus, #content textarea:focus { border-color: #7c442c; box-shadow: 0 0 0 4px rgba(236,196,116,.45); outline: none; }
+#content input[type=checkbox], #content input[type=radio] { accent-color: #3f7d20; }
+/* tables */
+#changelist .results, .xscroll { border: 1px solid #e7dfd2; border-radius: 14px; background: #fff; }
+.tbl th, #result_list thead th { background: #f3ede3; }
+.tbl th { padding: 12px; }
+.tbl td, #result_list tbody td, #result_list tbody th { padding: 12px; vertical-align: middle; }
+.tbl tbody tr:hover { background: #f7efe1; }
+.tbl tbody tr:last-child td { border-bottom: 0; }
+/* add and edit forms */
+.change-form fieldset.module { background: #fff; border: 1px solid #e7dfd2; margin-bottom: 18px; }
+.change-form .form-row { padding: 14px 18px; }
+.submit-row { border-radius: 16px; box-shadow: 0 6px 20px rgba(62,36,21,.06); }
+/* tabs */
+.stabs a { border-radius: 10px 10px 0 0; }
+.stabs a.on { box-shadow: 0 -2px 10px rgba(62,36,21,.05); }
+.todo li { border-radius: 12px; background: #faf7f2; }
+/* keep the Add and Import buttons clear of the filter panel */
+.change-list #changelist { clear: both; }
+#content-main .object-tools{float:none;display:flex;justify-content:flex-end;gap:8px;margin:0 0 14px;padding:0;position:static;overflow:visible;height:auto}#content-main .object-tools li{height:auto}#content-main .object-tools a{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box}
+/* stop the Add button sliding under the filter panel */
+#content-main .object-tools{margin:0 0 14px !important;height:auto !important}
+/* phones: keep words whole in tables and swipe sideways instead */
+@media (max-width: 900px) {
+  #content .tbl, #content .tbl th, #content .tbl td, #content #result_list, #content #result_list th, #content #result_list td { overflow-wrap: normal; word-break: normal; }
+  #content .tbl th, #content .tbl td, #content #result_list th, #content #result_list td { white-space: nowrap; padding: 10px; }
+  #content .tbl .btn { white-space: nowrap; margin: 0 4px 0 0; }
+  #content .xscroll, #content #changelist .results { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+/* phones, every page: never split words in any table; wide tables swipe sideways */
+@media (max-width: 900px) {
+  #content table, #content th, #content td, #content td p, #content th a, #content td a { overflow-wrap: normal; word-break: normal; }
+  #content th, #content .tabular td.field-status, #content .tabular td.field-left_on, #content td p { white-space: nowrap; }
+  #content .inline-group .tabular, #content .inline-group .tabular fieldset.module { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}
+/* phones and tablets: compact header and drop-down menu */
+.menu-btn, .menu-user { display: none; }
+@media (max-width: 900px) {
+  #header { flex-direction: row; justify-content: flex-start; padding: 10px 14px; min-height: 0; }
+  #header .brand { justify-content: flex-start; text-align: left; }
+  #header .bt b { font-size: 15px; }
+  body:has(.yool-side) #user-tools { display: none; }
+  #container > .main > .yool-side { display: flex; flex-direction: column; align-items: stretch; overflow: visible; padding: 6px 10px; position: sticky; top: 0; z-index: 35; gap: 2px; }
+  .menu-btn { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: #fff; font: 600 15px var(--font-family-primary); cursor: pointer; }
+  .menu-btn small { margin-left: auto; font-size: 13px; font-weight: 400; color: #ecc474; }
+  .yool-side .menu-btn .i { width: 22px; height: 22px; }
+  #container > .main > .yool-side > a, .menu-user { display: none; }
+  #container > .main > .yool-side.open { max-height: 85vh; overflow-y: auto; box-shadow: 0 16px 30px rgba(0,0,0,.3); }
+  #container > .main > .yool-side.open > a { display: flex; flex: none; justify-content: flex-start; padding: 0 12px; min-height: 48px; }
+  .yool-side.open a .lbl { display: inline !important; }
+  .yool-side.open .menu-user { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; border-top: 1px solid #6a3b26; margin-top: 6px; padding: 12px; color: #d6c2a8; font-size: 13px; }
+  .yool-side .menu-user a { display: inline; min-height: 0; padding: 0; color: #fff; }
+  .menu-user button { margin-left: auto; min-height: 40px; padding: 0 18px; border: 1px solid #ecc474; border-radius: 10px; background: transparent; color: #ecc474; font: 600 13px var(--font-family-primary); cursor: pointer; }
+  #content .pagehead > div:last-child { display: flex; flex-wrap: wrap; gap: 8px; }
+}
+@media (max-width: 900px) { body:has(.yool-side) div.breadcrumbs { display: none; } }

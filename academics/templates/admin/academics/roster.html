@@ -2,12 +2,37 @@
 {% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> &rsaquo;
 <a href="{% url 'admin:academics_classsection_changelist' %}">Classes</a> &rsaquo; Roster</div>{% endblock %}
 {% block content_title %}{% endblock %}
+{% block extrastyle %}{{ block.super }}<style>
+.cvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.cvcard{display:flex;align-items:flex-start;gap:14px;background:#fff;border:1px solid #e7dfd2;border-radius:16px;padding:18px;text-decoration:none;box-shadow:0 6px 20px rgba(62,36,21,.06)}
+a.cvcard:hover,a.cvcard:focus-visible{border-color:#7c442c;background:#fffdf9}
+.cvcard i{flex:none;width:44px;height:44px;border-radius:50%;background:#7c442c;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.cvcard div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.cvcard b{font-size:16px;color:#3e2415}
+.cvcard span{font-size:13px;color:#6b5a4e}
+.printonly{display:none}
+@media print{.cvgrid{display:none}.printonly{display:block}}
+</style>{% endblock %}
 {% block content %}
 <div class="pagehead">
   <div><h1>{{ section.display_name }} roster</h1><p class="sub">{{ section.academic_year }} &middot; {{ rows|length }} student(s){% if section.capacity %} of {{ section.capacity }} seats{% endif %}</p></div>
   <div class="no-print"><a class="btn alt" href="?format=csv">Download CSV</a> <a class="btn" href="#" onclick="window.print(); return false;">Print</a></div>
 </div>
-<section class="card"><div class="xscroll"><table class="tbl">
+<div class="cvgrid">
+  {% for r in rows %}
+  <{% if perms.people.view_student %}a href="{% url 'admin:people_student_change' r.pk %}"{% else %}div{% endif %} class="cvcard">
+    <i aria-hidden="true">{{ r.name|slice:":1" }}</i>
+    <div>
+      <b>{{ r.name }}</b>
+      <span>{{ r.student_no }}</span>
+      <span>{{ r.gender }}, age {{ r.age }}</span>
+      {% if r.guardian %}<span>Guardian: {{ r.guardian }}{% if r.phone %}, {{ r.phone }}{% endif %}</span>{% endif %}
+    </div>
+  </{% if perms.people.view_student %}a{% else %}div{% endif %}>
+  {% empty %}<p>No students enrolled yet.</p>
+  {% endfor %}
+</div>
+<section class="card printonly"><div class="xscroll"><table class="tbl">
   <thead><tr><th>#</th><th>Student no</th><th>Name</th><th>Gender</th><th>Age</th><th>Guardian</th><th>Phone</th></tr></thead>
   <tbody>
   {% for r in rows %}

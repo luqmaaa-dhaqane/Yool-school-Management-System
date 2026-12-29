@@ -1,0 +1,18 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block usertools %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block extrastyle %}{{ block.super }}<style>
+.bye{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+#content .bye h1{margin:0;font-size:34px}
+.bye p{margin:0;font-size:16px;color:#6b5a4e}
+.bye .btn{margin:8px 0 0;min-width:200px}
+</style>{% endblock %}
+{% block content %}
+<div class="bye">
+  <h1>You’ve signed out</h1>
+  <p>Your session has ended. Sign in again to continue.</p>
+  <a class="btn" href="{% url 'admin:index' %}">Sign in again</a>
+</div>
+{% endblock %}

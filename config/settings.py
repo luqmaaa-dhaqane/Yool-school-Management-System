@@ -128,7 +128,8 @@ if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SECURE_SSL_REDIRECT = env.bool("SECURE_SSL_REDIRECT", default=False)
     SECURE_HSTS_SECONDS = 3600
-SESSION_COOKIE_AGE = 60 * 60 * 8  # 8 hours
+SESSION_COOKIE_AGE = 60 * 15  # signed out after 15 minutes of inactivity
+SESSION_SAVE_EVERY_REQUEST = True  # each page load restarts the 15 minutes
 SESSION_COOKIE_HTTPONLY = True
 
 LOGGING = {

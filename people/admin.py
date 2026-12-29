@@ -47,6 +47,23 @@ class StudentAdmin(AuditedAdminMixin, SchoolScopedAdminMixin, admin.ModelAdmin):
     readonly_fields = ("student_no",)
     inlines = [StudentGuardianInline, EnrollmentInline]
 
+    def changelist_view(self, request, extra_context=None):
+        """Add the listed students grouped by class, for the card view."""
+        response = super().changelist_view(request, extra_context)
+        context = getattr(response, "context_data", None)
+        if context and "cl" in context:
+            groups = {}
+            for student in context["cl"].queryset:
+                groups.setdefault(student.current_class(), []).append(student)
+            order = sorted(
+                groups, key=lambda c: (c is None, c.grade_level.sort_order if c else 0)
+            )
+            context["class_groups"] = [
+                {"section": c, "students": sorted(groups[c], key=lambda s: s.full_name)}
+                for c in order
+            ]
+        return response
+
     def scope_for_teacher(self, qs, user):
         return qs.filter(
             Q(enrollments__class_section__homeroom_teacher=user)

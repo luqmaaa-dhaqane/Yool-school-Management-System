@@ -1,6 +1,17 @@
 {% extends "admin/base_site.html" %}
 {% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> &rsaquo; Settings</div>{% endblock %}
 {% block content_title %}{% endblock %}
+{% block extrastyle %}{{ block.super }}<style>
+#content .sgrid{align-items:stretch;max-width:1400px}
+.sgrid .srow .btn:only-child{grid-column:1/-1}
+.sgrid .scard{display:flex;flex-direction:column;border-radius:16px;padding:22px;border-top:4px solid #ecc474;box-shadow:0 6px 20px rgba(62,36,21,.06)}
+.sgrid .scard:last-child:nth-child(odd){grid-column:1/-1}
+.sgrid .srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.sgrid .srow>div:last-child{display:grid;grid-template-columns:88px 72px;gap:8px}
+.sgrid .srow .btn{margin:0;width:100%;box-sizing:border-box}
+.sgrid .srow span{display:block}
+@media (max-width:520px){.sgrid .srow{grid-template-columns:1fr}}
+</style>{% endblock %}
 {% block content %}
 <div class="pagehead"><div><h1>Settings</h1><p class="sub">Set up the school once, then adjust when things change.</p></div></div>
 {% if sections %}

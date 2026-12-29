@@ -1,0 +1,45 @@
+{% extends "admin/change_list.html" %}
+{% block extrastyle %}{{ block.super }}<style>
+.cvhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.cvhead h1{margin:0}
+.cvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.cvcard{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid #e7dfd2;border-top:4px solid #ecc474;border-radius:16px;padding:18px;box-shadow:0 6px 20px rgba(62,36,21,.06)}
+.cvcard b{font-size:18px;color:#3e2415}
+.cvcard strong{font-size:34px;color:#3f7d20;line-height:1.1}
+.cvcard span{font-size:13px;color:#6b5a4e}
+.cvcard div{display:flex;gap:8px;margin-top:8px}
+.cvcard .btn{flex:1;margin:0}
+#table{display:none}
+#table:target{display:block}
+body:has(#table:target) .cv{display:none}
+</style>{% endblock %}
+
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<div class="cv">
+  <div class="cvhead">
+    <h1>Classes</h1>
+    <div>
+      {% if has_add_permission %}<a class="btn" href="{% url 'admin:academics_classsection_add' %}">Add class</a>{% endif %}
+      <a class="btn alt" href="#table">Table view</a>
+    </div>
+  </div>
+  <div class="cvgrid">
+    {% for c in cl.result_list %}
+    <section class="cvcard">
+      <b>{{ c.display_name }}</b>
+      <strong>{{ c.enrolled_count }}</strong>
+      <span>student{{ c.enrolled_count|pluralize }}{% if c.capacity %} of {{ c.capacity }} places{% endif %}</span>
+      <span>{{ c.academic_year }}, {{ c.homeroom_teacher|default:"no class teacher" }}</span>
+      <div>
+        <a class="btn" href="{% url 'admin:academics_classsection_roster' c.pk %}">Students</a>
+        <a class="btn alt" href="{% url 'admin:academics_classsection_change' c.pk %}">Open class</a>
+      </div>
+    </section>
+    {% empty %}<p>No classes found.</p>
+    {% endfor %}
+  </div>
+</div>
+<div id="table"><p><a href="#">Back to class cards</a></p>{{ block.super }}</div>
+{% endblock %}

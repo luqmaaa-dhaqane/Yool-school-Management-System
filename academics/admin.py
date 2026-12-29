@@ -186,6 +186,7 @@ class ClassSectionAdmin(AuditedAdminMixin, SchoolScopedAdminMixin, admin.ModelAd
             guardian = student.primary_guardian()
             rows.append({
                 "n": number,
+                "pk": student.pk,
                 "student_no": student.student_no,
                 "name": student.full_name,
                 "gender": student.get_gender_display(),
