@@ -66,7 +66,7 @@ Roles: Super Admin, Principal, Registrar, Teacher. Guardians are plain contact r
 | `accounts` | `User` + `Role`; one permission group per role (`permissions.py`) |
 | `audit` | Append-only audit log of admin changes, promotions, imports |
 | `people` | `Student` (ID `YYYY-NNNN`, status rules), `Guardian` contacts, **CSV import** |
-| `reports` | **Report cards (PDF)**: results per subject, position, attendance, class teacher and Principal comments; one student or the whole class |
+| `reports` | **Report cards (PDF)**: results per subject, rank, attendance, class teacher and Principal comments; one student or the whole class. Printed in plain black and white (no colour fills, greyscale logo) so it prints cleanly on any printer |
 | `grades` | **Weighted assessments** (quiz / midterm / exam), grade entry grid, term grades with letter bands, ranking, class mark sheet, term locking |
 | `attendance` | **Daily class registers** (Present/Absent/Late/Excused, reasons), holidays, daily summary, attendance by student, low-attendance list, CSV exports |
 | `academics` | Years, terms, grades, sections, subjects, **`Enrollment`** (capacity, one class per year, withdraw, transfer, graduate, promote, repeat), year-end promotion, class roster |

@@ -5,16 +5,31 @@
 <link rel="stylesheet" href="{% static 'core/theme.css' %}">
 {% if brand_logo_url %}<link rel="icon" href="{{ brand_logo_url }}">{% endif %}
 <script defer src="{% static 'core/show_password.js' %}"></script>
+<style>
+.login-shell{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);height:auto;min-height:100vh;min-height:100dvh;padding:16px;gap:16px;box-sizing:border-box}
+.login .hero{border-radius:24px;justify-content:flex-end;padding:56px;background:linear-gradient(155deg,#7c442c,#3e2415)}
+.login .hero:before,.login .hero:after{content:"";position:absolute;clip-path:none;border-radius:50%;opacity:1;background:none;left:auto;bottom:auto}
+.login .hero:before{width:380px;height:380px;top:-110px;right:-110px;border:44px solid #3f7d20;box-sizing:border-box}
+.login .hero:after{width:200px;height:200px;top:-20px;right:-20px;border:28px solid #ecc474;box-sizing:border-box}
+.login .hero h1{font-size:clamp(30px,3.6vw,48px);letter-spacing:-.02em;max-width:12ch}
+.formcard{max-width:380px;gap:18px}
+.wordmark{display:block;width:170px;max-width:60%;height:auto;margin:0 auto 12px}
+.formcard h1,.formcard .sub,.formcard .note{text-align:center}
+.formcard input[type=text],.formcard input[type=password]{min-height:52px;border-radius:12px;border-color:#e7dfd2;padding-left:16px;font-size:16px}
+.formcard input:focus{outline:none;border-color:#7c442c;box-shadow:0 0 0 4px rgba(236,196,116,.5)}
+.formcard .btn{min-height:52px;border-radius:12px;font-size:16px}
+.formcard .btn:focus-visible{outline:3px solid #ecc474;outline-offset:2px}
+@media (max-width:900px){.login-shell{display:flex;flex-direction:column;padding:12px}.login .hero{min-height:180px;padding:24px}.login .hero:before{width:220px;height:220px;top:-90px;right:-70px;border-width:26px}.login .hero:after{width:110px;height:110px;top:-35px;right:-15px;border-width:16px}.login .hero h1{font-size:26px}}
+</style>
 </head>
 <body class="login">
 <div class="login-shell">
   <section class="hero">
-    <div>{% if brand_logo_url %}<span class="tile"><img src="{{ brand_logo_url }}" alt="Yool International School logo"></span>{% endif %}</div>
     <div><h1>{{ brand_name }}</h1><p>{{ brand_subtitle }}</p></div>
   </section>
   <section class="formwrap">
     <form action="{{ app_path }}" method="post" id="login-form" class="formcard">{% csrf_token %}
-      <div><h1>Sign in</h1><p class="sub">Use the account the school gave you.</p></div>
+      <div>{% if brand_logo_url %}<img class="wordmark" src="{% static 'core/yool-wordmark.png' %}" alt="Yool">{% endif %}<h1>Sign in</h1><p class="sub">Use the account the school gave you.</p></div>
       {% if form.errors and not form.non_field_errors %}<p class="errornote">Please correct the error below.</p>{% endif %}
       {% if form.non_field_errors %}{% for error in form.non_field_errors %}<p class="errornote">{{ error }}</p>{% endfor %}{% endif %}
       {% if user.is_authenticated %}<p class="errornote">You are signed in as {{ username }}, but this account cannot open this page. Sign in with a different account?</p>{% endif %}

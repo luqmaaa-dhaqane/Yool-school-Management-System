@@ -183,6 +183,15 @@ class PdfTests(ReportBase):
     def test_unreadable_logo_never_stops_report_cards(self):
         self.assertTrue(self.pdf().startswith(b"%PDF"))
 
+    def test_report_card_is_print_friendly_black_and_white(self):
+        """No coloured fills, rules or text: every colour the PDF sets must be a shade of grey, so it prints cleanly anywhere."""
+        data = self.pdf()
+        colours = re.findall(rb"([\d.]+) ([\d.]+) ([\d.]+) (?:rg|RG)\b", data)
+        self.assertTrue(colours)
+        for r, g, b in colours:
+            self.assertEqual(r, g)
+            self.assertEqual(g, b)
+
     def test_compressed_pdf_is_valid_too(self):
         self.assertTrue(render_report_cards(build_report_cards(self.section, self.term)).startswith(b"%PDF"))
 
